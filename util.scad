@@ -39,3 +39,8 @@ module arc(r1, r2, a1, a2) {
         circle(r=r1);
     }
 }
+
+// rotate x,y by theta, then add dx,dy
+function rotation2d(x, y, theta, dx=0, dy=0)
+    = [sqrt(x^2+y^2)*cos(atan2(y,x)+theta)+dx,
+       sqrt(x^2+y^2)*sin(atan2(y,x)+theta)+dy];

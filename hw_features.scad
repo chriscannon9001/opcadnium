@@ -7,6 +7,7 @@
 
 use <NopSCADlib/vitamins/spring.scad>
 use <hw_pockets.scad>
+use <opcadnium/util.scad>
 include <margins.scad>
     
 
@@ -341,7 +342,7 @@ module neg_cage1(rod, oncenter, depth, setscrew, rad_setscrew, overhead=0, overb
             rotate(ss_theta)
             rotate([0, 90, 0])
             rotate(r_z)
-            neg_hardware(setscrew, ss_nut_type, rod/2+1.6, minor_access=depth/2, capture=true, sink=-rad_setscrew, margins=margins);
+            neg_hardware(setscrew, ss_nut_type, rod/2+1.6, minor_access=depth/2, capture=true, plate=rad_setscrew, margins=margins);
             if (overhead>0) {
                 dx = depth*tan(AOI)/2;
                 translate([dx, 0, depth/2-.05])
@@ -396,5 +397,55 @@ module neg_cyl_baffled(h, d_minor, d_major, pitch, slope=1.2, edge=0.4) {
             translate([0, 0, z2])
             cylinder(h=dz_run, d1=d_major, d2=d_minor);
         }
+    }
+}
+
+module sketch_dropin_arm(r1, oncenter, rod, r_ss) {
+    r_rod = oncenter / sqrt(2);
+    r2 = r_ss;
+    x_int = sqrt(r1^2-r2^2);
+    difference() {
+        union() {
+            translate([r_rod, 0])
+            arc(0, r2, -90, 90);
+            translate([(x_int+r_rod)/2, 0])
+            square([(r_rod-x_int), r2*2], center=true);
+        }
+        polygon([
+            [r_rod-rod/2, 0],
+            [x_int, r2+.1],
+            [r_rod+rod/2, r2+.1],
+            [r_rod+rod/2, 0]
+            ]);
+    }
+}
+
+// cage_dropin is a form that attaches to cages
+//     with setscrews inside hooks;
+//     can be dropped into a cage
+// rod - diameter of cage rods
+// oncenter - distance on-center between cage rods
+// setscrew - e.g. "M3"; size of setscrew
+// thick - thickness (height) of body
+// dia - (default 0=auto) outer-diameter of body
+// width_hook - (default 7) width of hook, length of setscrew pocket
+// hooks - (default [0, 2]) each hook is optional, select which, up to [0, 1, .., N-1]
+// see neg_cage1 for ss_nut_type, topaccess, fast
+module cage_dropin(rod, oncenter, setscrew, thick, dia=0, width_hook=7, hooks=[0, 2], ss_nut_type=4, topaccess=false, fast=false, margins=def_margins) {
+    // calculations
+    r_bod0 = oncenter/sqrt(2) - rod*1.1/2;
+    diag_bod = sqrt(r_bod0^2+(thick/2)^2);
+    r_bod = dia>0? dia/2 : 2*r_bod0-diag_bod-margins[3];
+    r_ss = width_hook+rod/2;
+    difference() {
+        union() {
+            cylinder(h=thick, r=r_bod);
+            for (i = hooks) rotate(i*90+45) {
+                linear_extrude(thick)
+                sketch_dropin_arm(r_bod, oncenter, rod, r_ss);
+            }
+        }
+        // cage negatives
+        neg_cage1(rod, oncenter, thick, setscrew, r_ss+.2, ss_nut_type=ss_nut_type, ss_angle=30, topaccess=topaccess, fast=fast, margins=margins);
     }
 }

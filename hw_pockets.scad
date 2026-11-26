@@ -433,7 +433,8 @@ module neg_hardware(size, type, Lshaft, sink=0, plate=0, slot=0, minor_access=0,
     } else if (type == 3) {
         neg_square(size, Lshaft, sink=sink,plate=plate, capture=capture, slot=slot, minor_access=minor_access, major_access=major_access, access_draft=access_draft, stancecone=stancecone, margins=margins);
     } else if (type == 4) {
-        neg_tapped(size, Lshaft+abs(sink), rel_thread=rel_thread, stancecone=stancecone);
+        L = plate>Lshaft? plate : Lshaft+abs(sink);
+        neg_tapped(size, L, rel_thread=rel_thread, stancecone=stancecone);
     } else if (type == 5) {
         neg_flathead(size, Lshaft, sink=sink, plate=plate, slot=slot, stancecone=stancecone, margins=margins);
     } else if (type == 6) {

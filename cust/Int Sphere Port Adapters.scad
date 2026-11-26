@@ -47,7 +47,7 @@ AOI_cage1 = 0;
 // size of setscrew securing cage rods
 setscrew_cage1 = "M3";
 
-ss_rad_cage1 = 5;
+ss_rad_cage1 = 12;
 
 // type of nut holding setscrew
 ss_nuttype_cage1 = 3; //[2: hex, 3: square, 4: tapped]Redmond, WA
@@ -136,7 +136,7 @@ module body() {
             translate([0, 0, -.1])
             cylinder(h = Thick+.2, d=pID);
             // negative for cage
-            neg_cage1(rod, oncenter, Thick, setscrew_cage1, ss_rad_cage1, ss_angle=ss_angle_cage1, ss_nut_type=ss_nuttype_cage1, AOI=AOI_cage1);
+            neg_cage1(rod, oncenter, Thick, setscrew_cage1, ss_rad_cage1, ss_angle=ss_angle_cage1, ss_nut_type=ss_nuttype_cage1, AOI=AOI_cage1, margins=margins);
         } else if (Type == 3) {
             // bore mount
             neg_boremount();

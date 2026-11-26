@@ -230,7 +230,7 @@ difference() {
     // cage rod pockets
     translate([span/2+T_plate1+.05, 0, D_plate1/2+Flex[2]])
     rotate([0, -90, 0]) {
-        rad_ss = (D_plate1 - Cage_rods[1])/2 + 1;
+        rad_ss = (L_plate1 - Cage_rods[1])/2 + 1;
         if (!skip_cage)
         neg_cage1(Cage_rods[0], Cage_rods[1], T_plate1+.1, Cage_setscrew, rad_ss, ss_angle=-1,  ss_nut_type=Cage_nuttype, AOI=Cage_rods[2], margins=margins, fast=$preview, overhead=span+T_plate2, overbore=2*margins[3]);
         bore = (Bore_plate1>0)? Bore_plate1 : Diameter;

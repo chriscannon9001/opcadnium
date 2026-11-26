@@ -29,7 +29,7 @@ cage_nut = 3; //[2: hex, 3:square, 4: tapped]
 
 module body() {
     H_plate = plate[2];
-    rad_ss = (plate[1] - cage[1] - cage[0]) / 2 + 0.5;
+    rad_ss = (plate[1] - cage[1]) / 2 + 0.5;
     difference() {
         union() {
             cube(plate, center=true);
