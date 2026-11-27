@@ -407,7 +407,7 @@ module sketch_dropin_arm(r1, oncenter, rod, r_ss) {
     difference() {
         union() {
             translate([r_rod, 0])
-            arc(0, r2, -90, 90);
+            arc_bow(0, r2, -90, 90);
             translate([(x_int+r_rod)/2, 0])
             square([(r_rod-x_int), r2*2], center=true);
         }

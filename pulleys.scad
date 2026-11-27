@@ -39,8 +39,8 @@ module timing_teeth_neg(W, N, tooth, margins=def_margins, margins=def_margins) {
         // each tooth
         rotate([0, 0, (j-1)*360/N]) translate([gearrad, 0, 0]) hull() {
             translate([-h+R3, 0, 0]) cylinder(h=W2, r=R3);
-            translate([0, b, 0]) linear_extrude(W2) arc(0, R2, -a_c, -90);
-            translate([0, -b, 0]) linear_extrude(W2) arc(0, R2, 90, a_c);
+            translate([0, b, 0]) linear_extrude(W2) arc_bow(0, R2, -a_c, -90);
+            translate([0, -b, 0]) linear_extrude(W2) arc_bow(0, R2, 90, a_c);
             linear_extrude(W2) polygon([[i,b-R2], [i+.1,0], [i,R2-b]]);
         }
     }

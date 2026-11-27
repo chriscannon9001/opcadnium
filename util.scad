@@ -22,7 +22,7 @@ module filletsingle(radius, height, angle=90) {
 }
 
 // 2d arc
-module arc(r1, r2, a1, a2) {
+module arc_bow(r1, r2, a1, a2) {
     // r1 - inside radius
     // r2 - outside radius
     // a1 - start angle

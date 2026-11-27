@@ -96,7 +96,8 @@ module vit_SHC(size, Lshaft, washer=false, TLshaft=0) {
     shaft = hw_shaft(spec);
     shc = hw_shc(spec);
     w = hw_washer(spec);
-    cylinder(h=Lshaft, d=shaft);
+    if (Lshaft>0)
+        cylinder(h=Lshaft, d=shaft);
     if (washer) {
         translate([0, 0, Lshaft]) cylinder(h=w[1], d=w[0]);
     }
@@ -154,7 +155,8 @@ module vit_BHC(size, Lshaft, washer=false, TLshaft=0) {
     shaft = hw_shaft(spec);
     bhc = hw_bhc(spec);
     w = hw_washer(spec);
-    cylinder(h=Lshaft, d=shaft);
+    if (Lshaft>0)
+        cylinder(h=Lshaft, d=shaft);
     if (washer) {
         translate([0, 0, Lshaft]) cylinder(h=w[1], d=w[0]);
     }
@@ -211,7 +213,8 @@ module vit_flathead(size, Lshaft, TLshaft=0) {
     shaft = hw_shaft(spec);
     head = hw_flathead(spec);
     thick = (head - shaft) / 2;
-    cylinder(h=Lshaft, d=shaft);
+    if (Lshaft>0)
+        cylinder(h=Lshaft, d=shaft);
     translate([0, 0, Lshaft-thick])
     cylinder(h=thick, d1=shaft, d2=head);
     dH = TLshaft - Lshaft;
@@ -243,7 +246,8 @@ module neg_tapped(size, Lshaft, stancecone=0, rel_thread=0.15) {
 module vit_tapped(size, Lshaft, TLshaft=0) {
     spec = hw_getspec(size);
     shaft = hw_shaft(spec);
-    cylinder(h=Lshaft, d=shaft);
+    if (Lshaft>0)
+        cylinder(h=Lshaft, d=shaft);
     dH = TLshaft - Lshaft;
     if (dH > 0) {
         translate([0, 0, -dH]) cylinder(h=TLshaft, d=shaft);
@@ -325,7 +329,8 @@ module vit_hex(size, Lshaft, TLshaft=0) {
     hex = hw_hex(spec);
     hex_minor = hex[0];
     hexOD = hex_minor/cos(30);
-    cylinder(h=Lshaft, d=shaft);
+    if (Lshaft>0)
+        cylinder(h=Lshaft, d=shaft);
     translate([0, 0, Lshaft]) linear_extrude(hex[1]) circle(d=hexOD, $fn=6);
     dH = TLshaft - Lshaft;
     if (dH > 0) {
@@ -396,7 +401,8 @@ module vit_square(size, Lshaft, capture=false, TLshaft=0) {
     shaft = hw_shaft(spec);
     squ = hw_squ(spec);
     d = squ[0];
-    cylinder(h=Lshaft, d=shaft);
+    if (Lshaft>0)
+        cylinder(h=Lshaft, d=shaft);
     translate([0, 0, Lshaft]) linear_extrude(squ[1]) square(d, center=true);
     dH = TLshaft - Lshaft;
     if (dH > 0) {

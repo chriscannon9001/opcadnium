@@ -51,10 +51,10 @@ difference() {
         dy = .5 * (pitch + font) + 1;
         // screw head
         translate([x, dy, -.01])
-        neg_hardware(sizes[i], headtype, Lshaft, sink=block[1], margins=margins);
+        neg_hardware(sizes[i], headtype, Lshaft, plate=block[1]+.1, margins=margins);
         // nut
         translate([x, -dy, -.01])
-        neg_hardware(sizes[i], nuttype, Lshaft, sink=block[1], margins=margins);
+        neg_hardware(sizes[i], nuttype, Lshaft, plate=block[1]+.1, margins=margins);
         // engrave text
         if (!emboss)
         translate([x, 0, block[2]-.4])
