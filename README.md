@@ -3,13 +3,22 @@
 </p>
 
 <h1 align="center"> opcadnium </h1>
+
+<p align="center">
+<img src="pics/real_cagemount_example.jpg" alt="Real example of 3d printed cage mounts" width="450">
+</p>
+<p align="center">
+<img src="pics/real_integratingsphere_example.jpg" alt="Real example of 3d printed integrating sphere" width="450">
+</p>
+
+
 Library of 3d-printable opto-mechanics, with quick parametric customizers.
 
 (Formerly known as OptoSCAD.)
 
 Plastic is always going to be second-rate for opto-mech, but it actually can do many jobs so long it's not expected to carry too heavy a load or meet interferometer precision.
 
-This project is about opto-mech as fast and cheap as it can reasonably be.
+This project is about opto-mech as fast, cheap, and customizable as it can reasonably be.
 
 ## Installation
 
@@ -34,11 +43,15 @@ Clone opcadnium from git into the libraries folder. Same goes for dependencies:
 * (optional) metal stock, e.g. 6mm dia rod (for cages) and 12.7mm dia rod or tubes (for posts)
 * (optional) drill press and taps, i.e. for threading solid rod posts (not required)
 
-## Screenshots
+## Customizer Screenshots
 
-![Cage Plate](pics/opcadnium_cage_plate.png)
+![Cage Plate customizer screenshot](pics/opcadnium_cage_plate.png)
 
-![Mirror Mount](pics/opcadnium_mirror_mount.png)
+![Mirror Mount customizer screenshot](pics/opcadnium_mirror_mount.png)
+
+## Customizer Animation
+
+![Cage Plate customizer animation](pics/cage_animated1.gif)
 
 ## Getting started
 
