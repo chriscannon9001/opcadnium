@@ -27,19 +27,19 @@ _Iq = ["I1/4", 6.35, [15.88, 1.65], [11.13, 4.9], [9.53, 6.35], [11.1, 3.35], [1
 HW_IDX = [_M2, _M2_5, _M3, _M4, _M5, _M6, _M8, _I2, _I4, _I6, _I8, _I10, _Iq];
 
 // concat array of char; needed for strslice
-function rejoin(parts, sep="", limit = undef) =
+function _rejoin(parts, sep="", limit = undef) =
   let(n = is_undef(limit) ? len(parts) : limit)
     n == 0 ? "" :
     n == 1 ? parts[n-1] : 
-    str(rejoin(parts, sep, n-1), sep, parts[n-1]);
+    str(_rejoin(parts, sep, n-1), sep, parts[n-1]);
 
-// works like substr in BOSL2
-function strslice(a, begin, end) =
-    rejoin([for (i = [begin:end]) a[i]]);
+// works like substr in BOSL2, needed for starts_with
+function _strslice(a, begin, end) =
+    _rejoin([for (i = [begin:end]) a[i]]);
 
 // works like starts_with in BOSL2
-function leftcomp(a, b) =
-    a == (strslice(b, 0, len(a)-1));
+function _leftcomp(a, b) =
+    a == (_strslice(b, 0, len(a)-1));
 
 // if user calls a custom screw spec
 // this is how they're parsed (requires BOSL2)
@@ -54,7 +54,7 @@ function cust_spec(size) =
 // given a string like "M4" or "cust2x5x2", return
 // an array with all the standard sizing specs
 function hw_getspec(size) = 
-    let(is_cust = leftcomp("cust", size))
+    let(is_cust = _leftcomp("cust", size))
         // if custom then pase the string
         is_cust ? cust_spec(size) :
         // otherwise lookup size in table
