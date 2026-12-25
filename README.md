@@ -23,6 +23,42 @@ Plastic is always going to be second-rate for opto-mech, but it actually can do 
 
 This project is about opto-mech as fast, cheap, and customizable as it can reasonably be.
 
+<!--TOC-->
+
+- [Getting Started](#getting-started)
+  - [Installation](#installation)
+  - [Shop Requirements](#shop-requirements)
+  - [Customizer Screenshots](#customizer-screenshots)
+  - [Customizer Animation](#customizer-animation)
+  - [Usage: main catalog](#usage-main-catalog)
+  - [Calibration](#calibration)
+  - [Filaments](#filaments)
+- [Project Status](#project-status)
+- [Usage: Hardware Library](#usage-hardware-library)
+  - [More hardware lib demo](#more-hardware-lib-demo)
+  - [Low Level Function and Module Reference](#low-level-function-and-module-reference)
+    - [Hardware sizing](#hardware-sizing)
+  - [Hardware pockets and vitamins](#hardware-pockets-and-vitamins)
+    - [General geometry utilities (mainly internal use)](#general-geometry-utilities-mainly-internal-use)
+    - [Socket-head-cap screws (SHC)](#socket-head-cap-screws-shc)
+    - [Button-head-cap screws (BHC)](#button-head-cap-screws-bhc)
+    - [Flat-head screws](#flat-head-screws)
+    - [Tapped screws](#tapped-screws)
+    - [Hex nuts and hex-head screws](#hex-nuts-and-hex-head-screws)
+    - [Square nuts](#square-nuts)
+    - [Custom pockets](#custom-pockets)
+  - [High-level Module Reference](#high-level-module-reference)
+    - [Collar clamps](#collar-clamps)
+    - [Thumb knobs](#thumb-knobs)
+    - [Spring adjusters](#spring-adjusters)
+    - [Precision bores and optical mounts](#precision-bores-and-optical-mounts)
+    - [Cage systems](#cage-systems)
+  - [Notes on clearances](#notes-on-clearances)
+
+<!--TOC-->
+
+# Getting Started
+
 ## Installation
 
 Install OpenSCAD, find your libraries folder.
@@ -56,7 +92,7 @@ Clone opcadnium from git into the libraries folder. Same goes for dependencies:
 
 ![Cage Plate customizer animation](pics/cage_animated1.gif)
 
-## Getting started
+## Usage: main catalog
 
 The folder opcadnium/render has .stl files ready to open in a slicer or CAD, populated with some common variants.
 
@@ -64,7 +100,7 @@ See below under Project status to find links to Thingiverse, which offers 3d vie
 
 Load a customizer from opcadnium/cust/*.scad in OpenSCAD to start customizing a design.
 
-***Opto-mechanics catalog:***
+***Catalog Table***
 
 | Customizer                    |Post|Cage| Notes | Offsite Link |
 |-------------------------------|----|----|-------|--------------|
@@ -106,7 +142,9 @@ Coincidentally or not, that's the same as sorting by increasing glass transition
 
 Some say composite filaments are more stable but my impression is the effect of filament filler is rather weak; PA-CF has higher creep and is also softer than PC, though it may be tougher in other ways.
 
-## Project Status
+---
+
+# Project Status
 
 Bringing every form of opto-mech into the project would be a little ambitious. The majority of the opto-mech that belongs is represented already.
 
@@ -117,7 +155,9 @@ I'm working on plans for test beds for benchmarks.
 * Lens Mount, XY
 * Robotics
 
-## Hardware Library
+---
+
+# Usage: Hardware Library
 
 There are other hardware libraries out there already, but opcadnium mainly relies on its own hardware library.
 
@@ -154,11 +194,11 @@ translate([0, 7, 0]) {
 
 ![opcadnium demo_brief preview](pics/opcadnium_demo_brief_preview.png)
 
-### More hardware lib demo
+## More hardware lib demo
 
 Goto the folder opscadnium/demo and open the demo files in OpenSCAD to see demonstrations in more detail.
 
-# OpCADnium Hardware Function Reference
+## Low Level Function and Module Reference
 
 Load the library using:
 
@@ -166,7 +206,7 @@ Load the library using:
 include <opcadnium/hw.scad>
 ```
 
-## Hardware sizing
+### Hardware sizing
 
 The library maintains dimensional specifications for common metric and imperial fasteners. A size string identifies the hardware, for example `"M3"`, `"M4"`, `"I6"`, or `"I1/4"`.
 
@@ -176,9 +216,9 @@ Size strings can be overridden using a custom format: `"cust[shaft]x[diameter]x[
 
 The way this is implemented allows the final end-user to override with custom sizes even if the designer didn't foresee such a need. The option is there whether the customizer says so or not.
 
-### Functions
+#### Functions
 
-#### `hw_getspec(size)`
+##### `hw_getspec(size)`
 
 Returns the dimensional specification array for a hardware size.
 
@@ -190,7 +230,7 @@ The returned array has the following structure:
 
 The washer, hex, SHC, BHC, and square entries are arrays of `[diameter, thickness]`. Hex and square diameters are their minor dimensions.
 
-#### `cust_spec(size)`
+##### `cust_spec(size)`
 
 Parses a custom hardware specification string.
 
@@ -198,7 +238,7 @@ Parses a custom hardware specification string.
 
 Returns a specification array compatible with the hw_getspec, and is also autmatically called internal to hw_getspec when needed.
 
-#### Specification accessors
+##### Specification accessors
 
 The following functions extract individual dimensions from a specification array returned by `hw_getspec()` or `cust_spec()`.
 
@@ -458,9 +498,7 @@ Generates positive geometry representing a selected fastener type.
 
 Type 6 (custom) is not implemented.
 
----
-
-## High-level hardware features
+## High-level Module Reference
 
 These modules combine the lower-level hardware pockets and sizing functions to create common mechanical features.
 
