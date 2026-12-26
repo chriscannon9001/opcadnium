@@ -94,7 +94,7 @@ module collar_clamp(ID, height, wallthick, L_jaw, W_jaw, gap, nscrew, screwsize,
         translate([0, 0, -.1]) {
             cylinder(h=height+.2, r=ID/2);
             rotate(90)
-            neg_collar_screwnut(height+.2, OD+2*L_jaw, gap, screwsize, OD/2+L_jaw/2, nscrew=nscrew, Lshaft=wallthick, margins=margins, typenut=nuttype, access=false);
+            neg_collar_screwnut(height+.2, OD+2*L_jaw, gap, screwsize, OD/2+L_jaw/2, nscrew=nscrew, Lshaft=2, margins=margins, typenut=nuttype, access=false);
         }
     }
 }

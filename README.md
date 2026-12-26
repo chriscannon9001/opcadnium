@@ -38,6 +38,7 @@ This project is about opto-mech as fast, cheap, and customizable as it can reaso
   - [More hardware lib demo](#more-hardware-lib-demo)
   - [Low Level Function and Module Reference](#low-level-function-and-module-reference)
     - [Hardware sizing](#hardware-sizing)
+      - [Functions](#functions)
   - [Hardware pockets and vitamins](#hardware-pockets-and-vitamins)
     - [General geometry utilities (mainly internal use)](#general-geometry-utilities-mainly-internal-use)
     - [Socket-head-cap screws (SHC)](#socket-head-cap-screws-shc)
@@ -47,12 +48,14 @@ This project is about opto-mech as fast, cheap, and customizable as it can reaso
     - [Hex nuts and hex-head screws](#hex-nuts-and-hex-head-screws)
     - [Square nuts](#square-nuts)
     - [Custom pockets](#custom-pockets)
+    - [Type-selected Screw Modules](#type-selected-screw-modules)
   - [High-level Module Reference](#high-level-module-reference)
     - [Collar clamps](#collar-clamps)
     - [Thumb knobs](#thumb-knobs)
-    - [Spring adjusters](#spring-adjusters)
+    - [Adjusters](#adjusters)
     - [Precision bores and optical mounts](#precision-bores-and-optical-mounts)
     - [Cage systems](#cage-systems)
+    - [Other Misc](#other-misc)
   - [Notes on clearances](#notes-on-clearances)
 
 <!--TOC-->
@@ -61,12 +64,18 @@ This project is about opto-mech as fast, cheap, and customizable as it can reaso
 
 ## Installation
 
-Install OpenSCAD, find your libraries folder.
+Install OpenSCAD 2021, find your libraries folder.
 
-Clone opcadnium from git into the libraries folder. Same goes for dependencies:
+Clone opcadnium from git into OpenSCAD's libraries folder. Same goes for dependencies:
 
 * NopSCADlib [https://github.com/nophead/NopSCADlib](https://github.com/nophead/NopSCADlib) (esp. used to render springs).
 * BOSL2 [https://github.com/BelfrySCAD/BOSL2](https://github.com/BelfrySCAD/BOSL2) (esp. used to parse custom size strings)
+
+**Newer versions of OpenSCAD:**
+
+* There may be a compatibility problem between BOSL2 and newer versions of OpenSCAD. I haven't been able to get opcadnium working properly. Haven't found an explanation.
+* MCAD is no longer builtin [https://github.com/openscad/MCAD](https://github.com/openscad/MCAD/)
+
 
 ## Shop Requirements
 
@@ -119,7 +128,7 @@ Load a customizer from opcadnium/cust/*.scad in OpenSCAD to start customizing a 
 | cust/Mirror Mount.scad          | X | X | also on HeNe | [thingiverse](https://www.thingiverse.com/thing:7243140) |
 | cust/Lens Mount, Focal.scad     | X | X |  | |
 | cust/Lens Mount, XY.scad        |   |   | in planning | |
-| cust/Integrating Sphere.scad    | X | X | untested | |
+| cust/Integrating Sphere.scad    | X | X |  | |
 
 ## Calibration
 
@@ -131,10 +140,10 @@ But it's a good idea to print a copy of our calibration check and make sure the 
 
 ***Ranked by creep:***
 
-* PLA (worst)
+* PLA (highest creep)
 * PETG
 * ASA, ABS
-* PC (best)
+* PC (lowest creep)
 
 Coincidentally or not, that's the same as sorting by increasing glass transition temperature Tg.
 
@@ -146,22 +155,26 @@ Some say composite filaments are more stable but my impression is the effect of 
 
 # Project Status
 
-Bringing every form of opto-mech into the project would be a little ambitious. The majority of the opto-mech that belongs is represented already.
+Bringing every form of opto-mech into the project would be ambitious.
 
-I'm working on plans for test beds for benchmarks.
+The primary next step is benchmark testing. Plastic is imperfect for opto-mech, sure, but ideally prospective users would have some benchmark data to look at.
 
 ***Planned Features:***
 
-* Lens Mount, XY
-* Robotics
+| Phase | Progress | Missing Features |
+|---|---|--|
+|1.a. Manual Stages | 75% | mirror retainer clips, XY lens mount |
+|1.b. Manual Stage Benchmarks| 0% | test beds, testing, reports |
+|2.a. Motorized Stages | 0% | ... |
+|2.b. Motorized Stage Benchmarks | 0% | ... |
 
 ---
 
 # Usage: Hardware Library
 
-There are other hardware libraries out there already, but opcadnium mainly relies on its own hardware library.
+All the features used in the customizers are in opcadnium's library.
 
-* [low level] Form negatives (pockets) for trapping nuts, counterboring screws, and allow quickly swapping metric and imperial types.
+* [low level] Form negatives (pockets) for trapping nuts, counterboring screws, and allow the end user to swap imperial and metric. There are other hardware libraries out there already, but opcadnium mainly relies on its own internal hardware library.
 * [higher level] Form screw/spring adjuster sets, collar clamps, and more
 * With 3d printing in mind.
 
@@ -218,7 +231,7 @@ The way this is implemented allows the final end-user to override with custom si
 
 #### Functions
 
-##### `hw_getspec(size)`
+**`hw_getspec(size)`**
 
 Returns the dimensional specification array for a hardware size.
 
@@ -230,7 +243,7 @@ The returned array has the following structure:
 
 The washer, hex, SHC, BHC, and square entries are arrays of `[diameter, thickness]`. Hex and square diameters are their minor dimensions.
 
-##### `cust_spec(size)`
+**`cust_spec(size)`**
 
 Parses a custom hardware specification string.
 
@@ -238,7 +251,7 @@ Parses a custom hardware specification string.
 
 Returns a specification array compatible with the hw_getspec, and is also autmatically called internal to hw_getspec when needed.
 
-##### Specification accessors
+**Specification accessors**
 
 The following functions extract individual dimensions from a specification array returned by `hw_getspec()` or `cust_spec()`.
 
@@ -263,21 +276,21 @@ The origin convention for most pocket modules is at the bottom of the shaft, wit
 
 ### General geometry utilities (mainly internal use)
 
-#### `xslotify(width)`
+**`xslotify(width)`**
 
 Applies an X-axis slot to child geometry using a hull operation. Because it's a hull operation it often needs to be applied to sub-components.
 
 - `width` — Distance between the two hull positions. A value of zero or less passes the child geometry through unchanged.
 - `children()` — Geometry to slot.
 
-#### `yslotify(width)`
+**`yslotify(width)`**
 
 Applies a Y-axis slot to child geometry using a hull operation. Because it's a hull operation it often needs to be applied to sub-components.
 
 - `width` — Distance between the two hull positions. A value of zero or less passes the child geometry through unchanged.
 - `children()` — Geometry to slot.
 
-#### `stance_cone(chamfer, bore, Lshaft)`
+**`stance_cone(chamfer, bore, Lshaft)`**
 
 Creates a conical relief around a screw bore to increase the diameter of the load footprint of a fastener.
 
@@ -287,7 +300,7 @@ Creates a conical relief around a screw bore to increase the diameter of the loa
 
 A value of zero or less for `chamfer` produces no geometry.
 
-#### `access_slot(length, w1, angle, height)`
+**`access_slot(length, w1, angle, height)`**
 
 Creates a tapered rectangular access slot.
 
@@ -300,7 +313,11 @@ The slot expands linearly from `w1` to `w1 + 2*length*tan(angle/2)`.
 
 ### Socket-head-cap screws (SHC)
 
-#### `neg_SHC(size, Lshaft, sink=0, plate=0, washer=false, slot=0, stancecone=0, margins=def_margins)`
+<p align="center">
+<img src="pics/module_SHC.png" alt="Example 3d View of SHC Modules" width="280">
+</p>
+
+**`neg_SHC(size, Lshaft, sink=0, plate=0, washer=false, slot=0, stancecone=0, margins=def_margins)`**
 
 Generates a counterbore and shaft clearance for a socket-head-cap screw.
 
@@ -313,7 +330,7 @@ Generates a counterbore and shaft clearance for a socket-head-cap screw.
 - `stancecone` — Radial size of the conical relief around the shaft.
 - `margins` — Clearance margins used for shaft, head, and washer dimensions.
 
-#### `vit_SHC(size, Lshaft, washer=false, TLshaft=0)`
+**`vit_SHC(size, Lshaft, washer=false, TLshaft=0)`**
 
 Generates positive geometry representing a socket-head-cap screw.
 
@@ -324,7 +341,11 @@ Generates positive geometry representing a socket-head-cap screw.
 
 ### Button-head-cap screws (BHC)
 
-#### `neg_BHC(size, Lshaft, sink=0, plate=0, washer=false, slot=0, stancecone=0, margins=def_margins)`
+<p align="center">
+<img src="pics/module_BHC.png" alt="Example 3d View of BHC Modules" width="280">
+</p>
+
+**`neg_BHC(size, Lshaft, sink=0, plate=0, washer=false, slot=0, stancecone=0, margins=def_margins)`**
 
 Generates a counterbore and shaft clearance for a button-head-cap screw.
 
@@ -337,7 +358,7 @@ Generates a counterbore and shaft clearance for a button-head-cap screw.
 - `stancecone` — Radial size of the conical relief around the shaft.
 - `margins` — Clearance margins used for shaft, head, and washer dimensions.
 
-#### `vit_BHC(size, Lshaft, washer=false, TLshaft=0)`
+**`vit_BHC(size, Lshaft, washer=false, TLshaft=0)`**
 
 Generates positive geometry representing a button-head-cap screw.
 
@@ -348,7 +369,11 @@ Generates positive geometry representing a button-head-cap screw.
 
 ### Flat-head screws
 
-#### `neg_flathead(size, Lshaft, sink=0, plate=0, slot=0, stancecone=0, margins=def_margins)`
+<p align="center">
+<img src="pics/module_flathead.png" alt="Example 3d View of Flathead Modules" width="280">
+</p>
+
+**`neg_flathead(size, Lshaft, sink=0, plate=0, slot=0, stancecone=0, margins=def_margins)`**
 
 Generates a countersunk pocket for a flat-head screw.
 
@@ -360,7 +385,7 @@ Generates a countersunk pocket for a flat-head screw.
 - `stancecone` — Radial size of the conical relief around the shaft.
 - `margins` — Clearance margins used for shaft and head dimensions.
 
-#### `vit_flathead(size, Lshaft, TLshaft=0)`
+**`vit_flathead(size, Lshaft, TLshaft=0)`**
 
 Generates positive geometry representing a flat-head screw.
 
@@ -370,7 +395,11 @@ Generates positive geometry representing a flat-head screw.
 
 ### Tapped screws
 
-#### `neg_tapped(size, Lshaft, stancecone=0, rel_thread=0.15)`
+<p align="center">
+<img src="pics/module_tapped.png" alt="Example 3d View of Tapped Modules" width="280">
+</p>
+
+**`neg_tapped(size, Lshaft, stancecone=0, rel_thread=0.15)`**
 
 Generates a reduced-diameter bore for a tapped or self-tapping screw.
 
@@ -379,7 +408,7 @@ Generates a reduced-diameter bore for a tapped or self-tapping screw.
 - `stancecone` — Radial size of the conical relief around the bore.
 - `rel_thread` — Relative reduction in shaft diameter. The resulting bore diameter is `shaft * (1-rel_thread)`.
 
-#### `vit_tapped(size, Lshaft, TLshaft=0)`
+**`vit_tapped(size, Lshaft, TLshaft=0)`**
 
 Generates positive geometry representing a tapped screw shaft.
 
@@ -389,7 +418,11 @@ Generates positive geometry representing a tapped screw shaft.
 
 ### Hex nuts and hex-head screws
 
-#### `neg_hex(size, Lshaft, sink=0, plate=0, capture=false, slot=0, minor_access=0, major_access=0, access_draft=12, stancecone=0, margins=def_margins)`
+<p align="center">
+<img src="pics/module_hex.png" alt="Example 3d View of Hex Nut Modules" width="280">
+</p>
+
+**`neg_hex(size, Lshaft, sink=0, plate=0, capture=false, slot=0, minor_access=0, major_access=0, access_draft=12, stancecone=0, margins=def_margins)`**
 
 Generates a hexagonal pocket for a nut or hex-head fastener.
 
@@ -407,7 +440,7 @@ Generates a hexagonal pocket for a nut or hex-head fastener.
 
 When both access dimensions are supplied, `minor_access` takes precedence.
 
-#### `vit_hex(size, Lshaft, TLshaft=0)`
+**`vit_hex(size, Lshaft, TLshaft=0)`**
 
 Generates positive geometry representing a hex nut or hex-head screw.
 
@@ -417,7 +450,16 @@ Generates positive geometry representing a hex nut or hex-head screw.
 
 ### Square nuts
 
-#### `neg_square(size, Lshaft, sink=0, plate=0, capture=false, slot=0, minor_access=0, major_access=0, access_draft=12, stancecone=0, margins=def_margins)`
+<p align="center">
+<img src="pics/module_square.png" alt="Example 3d View of Square Nut Modules" width="280">
+</p>
+
+
+Some notes about square nuts in comparison to hex nuts:
+* Only metric sizes from M3 to M8 currently have defined hex nuts
+* There are mainly 2 sizes of square nuts, the thicker being slightly more common than the thinner ones. opcadnium uses the thicker type. For comparison, Prusa uses the thinner type. (Of course if you print assuming the thicker type, thinner ones will still fit.)
+
+**`neg_square(size, Lshaft, sink=0, plate=0, capture=false, slot=0, minor_access=0, major_access=0, access_draft=12, stancecone=0, margins=def_margins)`**
 
 Generates a square pocket for a square nut.
 
@@ -433,7 +475,7 @@ Generates a square pocket for a square nut.
 - `stancecone` — Radial size of the conical relief around the shaft.
 - `margins` — Clearance margins used for shaft and nut dimensions.
 
-#### `vit_square(size, Lshaft, capture=false, TLshaft=0)`
+**`vit_square(size, Lshaft, capture=false, TLshaft=0)`**
 
 Generates positive geometry representing a square nut and screw shaft.
 
@@ -444,7 +486,9 @@ Generates positive geometry representing a square nut and screw shaft.
 
 ### Custom pockets
 
-#### `neg_custom(size, Lshaft, bore, sink=0, slot=0, stancecone=0, margins=def_margins)`
+**_Discouraged; likely to be superceeded by custom strings._**
+
+**`neg_custom(size, Lshaft, bore, sink=0, slot=0, stancecone=0, margins=def_margins)`**
 
 Generates a cylindrical shaft pocket with an optional larger counterbore.
 
@@ -456,9 +500,9 @@ Generates a cylindrical shaft pocket with an optional larger counterbore.
 - `stancecone` — Radial size of the conical relief around the shaft.
 - `margins` — Clearance margins used for shaft dimensions.
 
-### General hardware interfaces
+### Type-selected Screw Modules
 
-#### `neg_hardware(size, type, Lshaft, sink=0, plate=0, slot=0, minor_access=0, major_access=0, capture=false, access_draft=12, washer=false, rel_thread=0.15, stancecone=0, margins=def_margins)`
+**`neg_hardware(size, type, Lshaft, sink=0, plate=0, slot=0, minor_access=0, major_access=0, capture=false, access_draft=12, washer=false, rel_thread=0.15, stancecone=0, margins=def_margins)`**
 
 Sometimes you want a type selector in your customizer. This module is the back-end. Generates negative geometry for a selected fastener type.
 
@@ -470,7 +514,7 @@ Sometimes you want a type selector in your customizer. This module is the back-e
     - `3` — Square nut.
     - `4` — Tapped screw.
     - `5` — Flat-head screw.
-    - `6` — Custom cylindrical pocket.
+    - `6` — Custom cylindrical pocket. (DISCOURAGED.)
 - `Lshaft` — Shaft length below the head or nut.
 - `sink` — Additional pocket depth or depth override, depending on fastener type.
 - `plate` — Total material thickness used to calculate pocket depth where supported.
@@ -486,7 +530,7 @@ Sometimes you want a type selector in your customizer. This module is the back-e
 
 Not all parameters apply to every fastener type. The selected type determines which specialized pocket module is called.
 
-#### `vit_hardware(size, type, Lshaft, washer=false, TLshaft=0)`
+**`vit_hardware(size, type, Lshaft, washer=false, TLshaft=0)`**
 
 Generates positive geometry representing a selected fastener type.
 
@@ -504,7 +548,11 @@ These modules combine the lower-level hardware pockets and sizing functions to c
 
 ### Collar clamps
 
-#### `neg_collar_screwnut(height, OD, gap, screwsize, radius_atscrew, Lshaft=2, typehead=0, typenut=2, nscrew=1, margins=def_margins, marginal_height=0, access=true, topaccess=false, washer=false)`
+<p align="center">
+<img src="pics/module_collar_screwnut.png" alt="Example 3d View of collar_screwnut Modules" width="280">
+</p>
+
+**`neg_collar_screwnut(height, OD, gap, screwsize, radius_atscrew, Lshaft=2, typehead=0, typenut=2, nscrew=1, margins=def_margins, marginal_height=0, access=true, topaccess=false, washer=false)`**
 
 Generates negative geometry for the fasteners and opening of a split collar clamp.
 
@@ -523,7 +571,7 @@ Generates negative geometry for the fasteners and opening of a split collar clam
 - `topaccess` — If true, rotates nut access toward the top instead of the side.
 - `washer` — Includes washer clearance beneath the screw head.
 
-#### `vit_collar_screwnut(height, OD, gap, screwsize, radius_atscrew, Lshaft=2, typehead=0, typenut=2, nscrew=1, washer=false, topaccess=false)`
+**`vit_collar_screwnut(height, OD, gap, screwsize, radius_atscrew, Lshaft=2, typehead=0, typenut=2, nscrew=1, washer=false, topaccess=false)`**
 
 Generates positive hardware geometry corresponding to `neg_collar_screwnut()`.
 
@@ -539,7 +587,11 @@ Generates positive hardware geometry corresponding to `neg_collar_screwnut()`.
 - `washer` — Includes a washer beneath the screw head.
 - `topaccess` — Rotates the nut orientation for top access.
 
-#### `collar_clamp(ID, height, wallthick, L_jaw, W_jaw, gap, nscrew, screwsize, nuttype, meld=50, margins=def_margins)`
+<p align="center">
+<img src="pics/module_collar_clamp.png" alt="Example 3d View of collar_clamp Module" width="280">
+</p>
+
+**`collar_clamp(ID, height, wallthick, L_jaw, W_jaw, gap, nscrew, screwsize, nuttype, meld=50, margins=def_margins)`**
 
 Generates a complete split collar clamp with an integral mounting jaw.
 
@@ -559,7 +611,7 @@ The outside diameter is calculated from `ID + 2*wallthick`.
 
 ### Thumb knobs
 
-#### `neg_thumb_circumscribe(N, OD, dent_diameter, dent_proportion, thick, angle_reduction=0)`
+**`neg_thumb_circumscribe(N, OD, dent_diameter, dent_proportion, thick, angle_reduction=0)`**
 
 Generates a circular pattern of cylindrical cutouts used to form a textured knob perimeter.
 
@@ -570,7 +622,11 @@ Generates a circular pattern of cylindrical cutouts used to form a textured knob
 - `thick` — Extrusion thickness.
 - `angle_reduction` — Reduces the total angular span of the pattern, in degrees.
 
-#### `thumb_knob(N, OD, dent_diameter, dent_proportion, thick, chamfer, angle_reduction=0)`
+<p align="center">
+<img src="pics/module_thumb_knob.png" alt="Example 3d View of thumb_knob Module" width="280">
+</p>
+
+**`thumb_knob(N, OD, dent_diameter, dent_proportion, thick, chamfer, angle_reduction=0)`**
 
 Generates a chamfered thumb knob with a patterned perimeter.
 
@@ -582,9 +638,13 @@ Generates a chamfered thumb knob with a patterned perimeter.
 - `chamfer` — Radial chamfer size at the top and bottom.
 - `angle_reduction` — Reduces the total angular span of the perimeter pattern.
 
-### Spring adjusters
+### Adjusters
 
-#### `neg_adjuster_screwnutspring(screwsize, springspec, typehead=0, typenut=2, washer=false, l_compressed=0, support_thick=2, support_thick_nut=0, access_length=0, overhead=5, margins=def_margins)`
+<p align="center">
+<img src="pics/module_adjuster.png" alt="Example 3d View of adjuster_screwnutspring Modules" width="280">
+</p>
+
+**`neg_adjuster_screwnutspring(screwsize, springspec, typehead=0, typenut=2, washer=false, l_compressed=0, support_thick=2, support_thick_nut=0, access_length=0, overhead=5, margins=def_margins)`**
 
 Generates negative geometry for an adjustable screw, compression spring, and retaining nut assembly.
 
@@ -600,7 +660,7 @@ Generates negative geometry for an adjustable screw, compression spring, and ret
 - `overhead` — Additional bore depth above the screw head and nut.
 - `margins` — Hardware and spring clearance margins.
 
-#### `vit_adjuster_screwnutspring(screwsize, springspec, typehead=0, typenut=2, washer=false, l_compressed=0, support_thick=2, support_thick_nut=0)`
+**`vit_adjuster_screwnutspring(screwsize, springspec, typehead=0, typenut=2, washer=false, l_compressed=0, support_thick=2, support_thick_nut=0)`**
 
 Generates positive hardware and spring geometry corresponding to `neg_adjuster_screwnutspring()`.
 
@@ -615,7 +675,7 @@ Generates positive hardware and spring geometry corresponding to `neg_adjuster_s
 
 ### Precision bores and optical mounts
 
-#### `sketch_precision_bore(dia, tol, rotation=0)`
+**`sketch_precision_bore(dia, tol, rotation=0)`**
 
 Generates a 2D bore profile intended to constrain a cylindrical component at two contact regions.
 
@@ -625,7 +685,11 @@ Generates a 2D bore profile intended to constrain a cylindrical component at two
 
 The profile combines an oversized bore with a smaller offset relief, concentrating contact at two regions.
 
-#### `neg_prismmount(dim, thick, xpad, ypad, ss_rad, ss_size, ss_nuttype=2, ss_lshaft=2, flange=0, margins=def_margins)`
+<p align="center">
+<img src="pics/module_prismmount.png" alt="Example 3d View of prism mount Module" width="280">
+</p>
+
+**`neg_prismmount(dim, thick, xpad, ypad, ss_rad, ss_size, ss_nuttype=2, ss_lshaft=2, flange=0, margins=def_margins)`**
 
 Generates negative geometry for a prism mount, including the prism pocket, optional clear-aperture openings, and setscrew retention.
 
@@ -642,7 +706,7 @@ Coordinates are referenced to the center of the prism mount.
 - `flange` — Optional flange thickness behind the prism, on the negative Z side. Zero disables the flange.
 - `margins` — Hardware and prism clearance margins.
 
-#### `cylinder_wAOI(h, d, AOI, center=false, fast=false, precision=false, rotation=0, margins=def_margins)`
+**`cylinder_wAOI(h, d, AOI, center=false, fast=false, precision=false, rotation=0, margins=def_margins)`**
 
 Generates a cylindrical bore at an angle of incidence, clipped to a plate of specified thickness. The bore cross-section normal to the cylinder axis remains circular.
 
@@ -655,7 +719,11 @@ Generates a cylindrical bore at an angle of incidence, clipped to a plate of spe
 - `rotation` — Rotation of the precision bore profile, in degrees.
 - `margins` — Clearance margins; `margins[1]` controls the precision bore tolerance.
 
-#### `neg_shaftsetscrew(base_OD, T, dia, tol, flange, screwsize, nuttype, ss_offset, ss_position, margins=def_margins)`
+<p align="center">
+<img src="pics/module_shaftsetscrew.png" alt="Example 3d View of shaftsetscrew Module" width="280">
+</p>
+
+**`neg_shaftsetscrew(base_OD, T, dia, tol, flange, screwsize, nuttype, ss_offset, ss_position, margins=def_margins)`**
 
 Generates a shaft or mirror bore with setscrew retention and an opposing relief. The relief creates two contact regions rather than a single opposing contact.
 
@@ -672,7 +740,11 @@ Generates a shaft or mirror bore with setscrew retention and an opposing relief.
 
 ### Cage systems
 
-#### `neg_cage1(rod, oncenter, depth, setscrew, rad_setscrew, overhead=0, overbore=2, ss_angle=0, ss_nut_type=2, N=4, AOI=0, topaccess=false, fast=false, margins=def_margins)`
+<p align="center">
+<img src="pics/module_cage1.png" alt="Example 3d View of neg_cage1 Module" width="280">
+</p>
+
+**`neg_cage1(rod, oncenter, depth, setscrew, rad_setscrew, overhead=0, overbore=2, ss_angle=0, ss_nut_type=2, N=4, AOI=0, topaccess=false, fast=false, margins=def_margins)`**
 
 Generates pockets for cage rods entering a mounting plate and retained by setscrews.
 
@@ -691,7 +763,9 @@ Generates pockets for cage rods entering a mounting plate and retained by setscr
 - `fast` — Enables the faster, unclipped bore construction.
 - `margins` — Rod and hardware clearance margins.
 
-#### `fastener_array(even, pitch, sizespec, N, L, W)`
+### Other Misc
+
+**`fastener_array(even, pitch, sizespec, N, L, W)`**
 
 Copies child geometry in a rectangular array.
 
@@ -705,7 +779,7 @@ Copies child geometry in a rectangular array.
 
 When an array count is calculated automatically, the available dimension and pitch determine the number of positions. Explicit positive counts override this calculation.
 
-#### `neg_cyl_baffled(h, d_minor, d_major, pitch, slope=1.2, edge=0.4)`
+**`neg_cyl_baffled(h, d_minor, d_major, pitch, slope=1.2, edge=0.4)`**
 
 Generates periodic internal cylindrical baffles, useful for reducing reflections along the inside of a cylindrical passage.
 
@@ -716,7 +790,7 @@ Generates periodic internal cylindrical baffles, useful for reducing reflections
 - `slope` — Controls the slope of the tapered baffle transitions.
 - `edge` — Flat edge width at the ends of the baffles.
 
-#### `sketch_dropin_arm(r1, oncenter, rod, r_ss)`
+**`sketch_dropin_arm(r1, oncenter, rod, r_ss)`**
 
 Generates the 2D profile of an arm used by `cage_dropin()`.
 
@@ -725,7 +799,7 @@ Generates the 2D profile of an arm used by `cage_dropin()`.
 - `rod` — Cage rod diameter.
 - `r_ss` — Radial extent of the setscrew hook geometry.
 
-#### `cage_dropin(rod, oncenter, setscrew, thick, dia=0, width_hook=7, hooks=[0, 2], ss_nut_type=4, topaccess=false, fast=false, margins=def_margins)`
+**`cage_dropin(rod, oncenter, setscrew, thick, dia=0, width_hook=7, hooks=[0, 2], ss_nut_type=4, topaccess=false, fast=false, margins=def_margins)`**
 
 Generates a drop-in cage accessory with hooks and internal setscrew pockets.
 
@@ -758,4 +832,4 @@ The pocket implementations use the following indices:
 | 2 | Head or washer radial clearance |
 | 3 | Axial clearance |
 
-The default values are defined by margins.scad.
+The default values are defined by margins.scad, although they often get repeated in customizers.
