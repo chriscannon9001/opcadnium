@@ -7,9 +7,9 @@
  */
 
 use <MCAD/regular_shapes.scad>
-use <../hw_features.scad>
-use <../hw_pockets.scad>
-use <../logo.scad>
+include <../hw_features.scad>
+include <../hw_pockets.scad>
+include <../logo.scad>
 
 // Rendering selection
 Render = 0; //[0:Model,1:Back-only,2:Front-only,3:Inverse hardware pockets,4:Printable1,5:Printable2]

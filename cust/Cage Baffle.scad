@@ -5,9 +5,9 @@
  * Chris Cannon
  */
 
-use <../hw_features.scad>
-use <../hw_pockets.scad>
-use <../logo.scad>
+include <../hw_features.scad>
+include <../hw_pockets.scad>
+include <../logo.scad>
 
 with_logo = true;
 

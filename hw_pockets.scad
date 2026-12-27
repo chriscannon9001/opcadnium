@@ -7,7 +7,7 @@
  * Chris Cannon
  */
 
-use <./hwlookup.scad>
+include <./hwlookup.scad>
 include <./margins.scad>
 
 
@@ -396,7 +396,7 @@ module neg_square(size, Lshaft, sink=0, plate=0, capture=false, slot=0, minor_ac
 // size - e.g. "M3", "I4" or "I1/4"
 // Lshaft - length of shaft below origin to head
 // TLshaft - total shaft length including Lshaft
-module vit_square(size, Lshaft, capture=false, TLshaft=0) {
+module vit_square(size, Lshaft, TLshaft=0) {
     spec = hw_getspec(size);
     shaft = hw_shaft(spec);
     squ = hw_squ(spec);

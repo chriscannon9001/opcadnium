@@ -6,8 +6,8 @@
  *
  */
 
-use <../hw_pockets.scad>
-use <../hw_features.scad>
+include <../hw_pockets.scad>
+include <../hw_features.scad>
 
 vitamins = true;
 
@@ -55,12 +55,12 @@ $fs = .1;
 difference() {
     linear_extrude(Height) square([Width, Length], center=true);
     translate([0, 0, -.01])
-    fastener_array(even_top, pitch_top, size_top, N_top, Length, Width) {
+    fastener_array(even_top, pitch_top, N_top, Length, Width) {
         neg_hardware(size_top, type_top, Bshaft_top, sink=-Height, capture=capture_top, washer=washer_top, minor_access=minor_access_top, margins=margins);
         if (vitamins) #vit_hardware(size_top, type_top, Bshaft_top, washer=washer_top, TLshaft=TLshaft_top);
     }
     translate([0, 0, Height+.01]) rotate([180, 0, 0])
-    fastener_array(even_bot, pitch_bot, size_bot, N_bot, Length, Width) {
+    fastener_array(even_bot, pitch_bot, N_bot, Length, Width) {
         neg_hardware(size_bot, type_bot, Bshaft_bot, sink=-Height, capture=capture_bot, washer=washer_bot, minor_access=minor_access_bot, margins=margins);
         if (vitamins) #vit_hardware(size_bot, type_bot, Bshaft_bot, washer=washer_bot, TLshaft=TLshaft_bot);
     }

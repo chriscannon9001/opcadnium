@@ -57,10 +57,10 @@ basescrewwasher = true;
 
 module _end_cust_() {}
 
-use <../hw_pockets.scad>
-use <../hw_features.scad>
-use <../hwlookup.scad>
-use <../logo.scad>
+include <../hw_pockets.scad>
+include <../hw_features.scad>
+include <../hwlookup.scad>
+include <../logo.scad>
 use <MCAD/regular_shapes.scad>
 
 $fa=1;

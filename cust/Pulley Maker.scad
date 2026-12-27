@@ -1,4 +1,4 @@
-use <../pulleys.scad>
+include <../pulleys.scad>
 
 /* [General] */
 // [snug, close, loose, gap]

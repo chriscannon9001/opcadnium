@@ -6,8 +6,8 @@
  *
  */
  
-use <../hw_pockets.scad>
-use <../hw_features.scad>
+include <../hw_pockets.scad>
+include <../hw_features.scad>
  
 vitamins = true;
 
@@ -100,7 +100,7 @@ difference() {
     dx = offsetcenter_bot + Length/2;
     translate([dx, -Thick, 0])
     rotate([-90, 0, 0])
-    fastener_array(even_bot, pitch_bot, size_bot, N_bot, Width, Length-offsetcenter_bot) {
+    fastener_array(even_bot, pitch_bot, N_bot, Width, Length-offsetcenter_bot) {
         neg_hardware(size_bot, type_bot, Bshaft_bot, sink=Thick+Chamfer, capture=capture_bot, washer=washer_bot, minor_access=minor_access_bot, margins=margins);
         if (vitamins) #vit_hardware(size_bot, type_bot, Bshaft_bot, washer=washer_bot, TLshaft=TLshaft_bot);
     }
@@ -109,7 +109,7 @@ difference() {
     //translate([-Thick, dy, 0])
     //rotate([0, 90, 0])
     coord_right()
-    fastener_array(even_right, pitch_right, size_right, N_right, Height-offsetcenter_right, Width) {
+    fastener_array(even_right, pitch_right, N_right, Height-offsetcenter_right, Width) {
         neg_hardware(size_right, type_right, Bshaft_right, sink=Thick+Chamfer, capture=capture_right, washer=washer_right, minor_access=minor_access_right, margins=margins);
         if (vitamins) #vit_hardware(size_right, type_right, Bshaft_right, washer=washer_right, TLshaft=TLshaft_right);
     }

@@ -5,10 +5,10 @@
  * Chris Cannon
  */
 
-use <../hw_pockets.scad>
-use <../hw_features.scad>
-use <../flexure.scad>
-use <../logo.scad>
+include <../hw_pockets.scad>
+include <../hw_features.scad>
+include <../flexure.scad>
+include <../logo.scad>
 
 vitamins = true;
 

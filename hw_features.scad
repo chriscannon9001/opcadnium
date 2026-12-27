@@ -6,8 +6,8 @@
  */
 
 use <NopSCADlib/vitamins/spring.scad>
-use <hw_pockets.scad>
-use <opcadnium/util.scad>
+include <hw_pockets.scad>
+include <opcadnium/util.scad>
 include <margins.scad>
     
 
@@ -352,7 +352,7 @@ module neg_cage1(rod, oncenter, depth, setscrew, rad_setscrew, overhead=0, overb
     }
 }
 
-module fastener_array(even, pitch, sizespec, N, L, W) {
+module fastener_array(even, pitch, N, L, W) {
     Nx = N[0];
     Ny = N[1];
     halfx = (Nx<1) ? floor(W/pitch/2-even/2)+even/2 : (Nx-1)/2;

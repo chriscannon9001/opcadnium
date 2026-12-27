@@ -7,9 +7,9 @@
  * Chris Cannon
  */
 
-use <../hw_pockets.scad>
-use <../hw_features.scad>
-use <../logo.scad>
+include <../hw_pockets.scad>
+include <../hw_features.scad>
+include <../logo.scad>
 
 // [snug, close, loose, gap]
 margins = [.06, .12, .24, .35];

@@ -70,12 +70,11 @@ Clone opcadnium from git into OpenSCAD's libraries folder. Same goes for depende
 
 * NopSCADlib [https://github.com/nophead/NopSCADlib](https://github.com/nophead/NopSCADlib) (esp. used to render springs).
 * BOSL2 [https://github.com/BelfrySCAD/BOSL2](https://github.com/BelfrySCAD/BOSL2) (esp. used to parse custom size strings)
+* MCAD is builtin for OpenSCAD 2021 but not the latest versions [https://github.com/openscad/MCAD](https://github.com/openscad/MCAD/)
 
-**Newer versions of OpenSCAD:**
+**Compatibility note**
 
-* There may be a compatibility problem between BOSL2 and newer versions of OpenSCAD. I haven't been able to get opcadnium working properly. Haven't found an explanation.
-* MCAD is no longer builtin [https://github.com/openscad/MCAD](https://github.com/openscad/MCAD/)
-
+Since opcadnium depends on BOSL2, currently opcadnium also needs to favor ```include <...>``` over ```use <...>``` (anything inheriting from opcadnium/hw.scad). Refer to [BOSL2 Issue 1203](https://github.com/BelfrySCAD/BOSL2/issues/1203). I find the underlying issues not so clearly documented so I won't try to paraphrase here... but I hope someday to find a better resolution.
 
 ## Shop Requirements
 
@@ -135,6 +134,8 @@ Load a customizer from opcadnium/cust/*.scad in OpenSCAD to start customizing a 
 Many printers can probably start printing and the default margins will work.
 
 But it's a good idea to print a copy of our calibration check and make sure the screws/nuts you intend to use fit properly in the pockets.
+
+![Screenshot of calibration check](pics/calibration_check.png "calibration")
 
 ## Filaments
 
@@ -313,9 +314,7 @@ The slot expands linearly from `w1` to `w1 + 2*length*tan(angle/2)`.
 
 ### Socket-head-cap screws (SHC)
 
-<p align="center">
-<img src="pics/module_SHC.png" alt="Example 3d View of SHC Modules" width="280">
-</p>
+![Example 3d view of SHC module](pics/module_SHC.png "SHC")
 
 **`neg_SHC(size, Lshaft, sink=0, plate=0, washer=false, slot=0, stancecone=0, margins=def_margins)`**
 
@@ -341,9 +340,7 @@ Generates positive geometry representing a socket-head-cap screw.
 
 ### Button-head-cap screws (BHC)
 
-<p align="center">
-<img src="pics/module_BHC.png" alt="Example 3d View of BHC Modules" width="280">
-</p>
+![Example 3d view of BHC modules](pics/module_BHC.png "BHC")
 
 **`neg_BHC(size, Lshaft, sink=0, plate=0, washer=false, slot=0, stancecone=0, margins=def_margins)`**
 
@@ -369,9 +366,7 @@ Generates positive geometry representing a button-head-cap screw.
 
 ### Flat-head screws
 
-<p align="center">
-<img src="pics/module_flathead.png" alt="Example 3d View of Flathead Modules" width="280">
-</p>
+![Example 3d view of flathead modules](pics/module_flathead.png "flathead")
 
 **`neg_flathead(size, Lshaft, sink=0, plate=0, slot=0, stancecone=0, margins=def_margins)`**
 
@@ -395,9 +390,7 @@ Generates positive geometry representing a flat-head screw.
 
 ### Tapped screws
 
-<p align="center">
-<img src="pics/module_tapped.png" alt="Example 3d View of Tapped Modules" width="280">
-</p>
+![Example 3d View of tapped modules](pics/module_tapped.png "tapped")
 
 **`neg_tapped(size, Lshaft, stancecone=0, rel_thread=0.15)`**
 
@@ -418,9 +411,7 @@ Generates positive geometry representing a tapped screw shaft.
 
 ### Hex nuts and hex-head screws
 
-<p align="center">
-<img src="pics/module_hex.png" alt="Example 3d View of Hex Nut Modules" width="280">
-</p>
+![Example 3d View of hex nut modules](pics/module_hex.png "hex_nut")
 
 **`neg_hex(size, Lshaft, sink=0, plate=0, capture=false, slot=0, minor_access=0, major_access=0, access_draft=12, stancecone=0, margins=def_margins)`**
 
@@ -450,14 +441,12 @@ Generates positive geometry representing a hex nut or hex-head screw.
 
 ### Square nuts
 
-<p align="center">
-<img src="pics/module_square.png" alt="Example 3d View of Square Nut Modules" width="280">
-</p>
-
+![Example 3d view of square nut modules](pics/module_square.png "square_nut")
 
 Some notes about square nuts in comparison to hex nuts:
+
 * Only metric sizes from M3 to M8 currently have defined hex nuts
-* There are mainly 2 sizes of square nuts, the thicker being slightly more common than the thinner ones. opcadnium uses the thicker type. For comparison, Prusa uses the thinner type. (Of course if you print assuming the thicker type, thinner ones will still fit.)
+* There are mainly 2 sizes of square nuts: opcadnium uses the thicker type being somewhat more common. For comparison, Prusa uses the thinner type. (Of course if you print assuming the thicker type, thinner ones will generally still fit.)
 
 **`neg_square(size, Lshaft, sink=0, plate=0, capture=false, slot=0, minor_access=0, major_access=0, access_draft=12, stancecone=0, margins=def_margins)`**
 
@@ -481,8 +470,8 @@ Generates positive geometry representing a square nut and screw shaft.
 
 - `size` — Hardware size string.
 - `Lshaft` — Shaft length below the square nut.
-- `capture` — Reserved argument; currently does not affect the generated geometry.
 - `TLshaft` — Total shaft length. If greater than `Lshaft`, extends the shaft below the specified length.
+
 
 ### Custom pockets
 
@@ -548,10 +537,6 @@ These modules combine the lower-level hardware pockets and sizing functions to c
 
 ### Collar clamps
 
-<p align="center">
-<img src="pics/module_collar_screwnut.png" alt="Example 3d View of collar_screwnut Modules" width="280">
-</p>
-
 **`neg_collar_screwnut(height, OD, gap, screwsize, radius_atscrew, Lshaft=2, typehead=0, typenut=2, nscrew=1, margins=def_margins, marginal_height=0, access=true, topaccess=false, washer=false)`**
 
 Generates negative geometry for the fasteners and opening of a split collar clamp.
@@ -587,9 +572,14 @@ Generates positive hardware geometry corresponding to `neg_collar_screwnut()`.
 - `washer` — Includes a washer beneath the screw head.
 - `topaccess` — Rotates the nut orientation for top access.
 
-<p align="center">
-<img src="pics/module_collar_clamp.png" alt="Example 3d View of collar_clamp Module" width="280">
-</p>
+**Example**
+
+```
+#neg_collar_screwnut(10, 30, 2, "M3", 12);
+color("silver") vit_collar_screwnut(10, 30, 2, "M3", 12);
+```
+
+![Example 3d view of collar_screwnut modules](pics/module_collar_screwnut.png)
 
 **`collar_clamp(ID, height, wallthick, L_jaw, W_jaw, gap, nscrew, screwsize, nuttype, meld=50, margins=def_margins)`**
 
@@ -609,6 +599,12 @@ Generates a complete split collar clamp with an integral mounting jaw.
 
 The outside diameter is calculated from `ID + 2*wallthick`.
 
+**Example**
+
+```collar_clamp(20, 16, 6, 7, 9, 1, 2, "M2.5", 2);```
+
+![Example 3d view of collar_clamp module](pics/module_collar_clamp.png "collar_clamp")
+
 ### Thumb knobs
 
 **`neg_thumb_circumscribe(N, OD, dent_diameter, dent_proportion, thick, angle_reduction=0)`**
@@ -622,10 +618,6 @@ Generates a circular pattern of cylindrical cutouts used to form a textured knob
 - `thick` — Extrusion thickness.
 - `angle_reduction` — Reduces the total angular span of the pattern, in degrees.
 
-<p align="center">
-<img src="pics/module_thumb_knob.png" alt="Example 3d View of thumb_knob Module" width="280">
-</p>
-
 **`thumb_knob(N, OD, dent_diameter, dent_proportion, thick, chamfer, angle_reduction=0)`**
 
 Generates a chamfered thumb knob with a patterned perimeter.
@@ -638,12 +630,14 @@ Generates a chamfered thumb knob with a patterned perimeter.
 - `chamfer` — Radial chamfer size at the top and bottom.
 - `angle_reduction` — Reduces the total angular span of the perimeter pattern.
 
+**Example**
+
+```thumb_knob(6, 20, 5, .5, 9, 2);```
+
+![Example 3d view of thumb_knob module](pics/module_thumb_knob.png "thumb_knob")
+
 ### Adjusters
-
-<p align="center">
-<img src="pics/module_adjuster.png" alt="Example 3d View of adjuster_screwnutspring Modules" width="280">
-</p>
-
+ 
 **`neg_adjuster_screwnutspring(screwsize, springspec, typehead=0, typenut=2, washer=false, l_compressed=0, support_thick=2, support_thick_nut=0, access_length=0, overhead=5, margins=def_margins)`**
 
 Generates negative geometry for an adjustable screw, compression spring, and retaining nut assembly.
@@ -673,6 +667,17 @@ Generates positive hardware and spring geometry corresponding to `neg_adjuster_s
 - `support_thick` — Material thickness supporting the screw head.
 - `support_thick_nut` — Material thickness supporting the nut. Zero uses `support_thick`.
 
+**Example**
+
+```
+// springspec - ["name", OD, wire, free-length, N-coils, isclosed, isflat, 2nd-OD, color]
+spring = ["6x20", 6, .4, 20, 12, 1, 0, 0, "red"];
+#neg_adjuster_screwnutspring("M3", spring, l_compressed=8);
+vit_adjuster_screwnutspring("M3", spring, l_compressed=8);
+```
+
+![Example 3d View of adjuster_screwnutspring modules](pics/module_adjuster.png)
+
 ### Precision bores and optical mounts
 
 **`sketch_precision_bore(dia, tol, rotation=0)`**
@@ -684,10 +689,6 @@ Generates a 2D bore profile intended to constrain a cylindrical component at two
 - `rotation` — Rotation of the 2D profile, in degrees.
 
 The profile combines an oversized bore with a smaller offset relief, concentrating contact at two regions.
-
-<p align="center">
-<img src="pics/module_prismmount.png" alt="Example 3d View of prism mount Module" width="280">
-</p>
 
 **`neg_prismmount(dim, thick, xpad, ypad, ss_rad, ss_size, ss_nuttype=2, ss_lshaft=2, flange=0, margins=def_margins)`**
 
@@ -706,6 +707,12 @@ Coordinates are referenced to the center of the prism mount.
 - `flange` — Optional flange thickness behind the prism, on the negative Z side. Zero disables the flange.
 - `margins` — Hardware and prism clearance margins.
 
+**Example**
+
+```#neg_prismmount([12, 12, 12], 16, 2, 2, 12, "M3");```
+
+![Example 3d View of neg_prismmount module](pics/module_prismmount.png "neg_prismmount")
+
 **`cylinder_wAOI(h, d, AOI, center=false, fast=false, precision=false, rotation=0, margins=def_margins)`**
 
 Generates a cylindrical bore at an angle of incidence, clipped to a plate of specified thickness. The bore cross-section normal to the cylinder axis remains circular.
@@ -718,10 +725,6 @@ Generates a cylindrical bore at an angle of incidence, clipped to a plate of spe
 - `precision` — If true, uses `sketch_precision_bore()` to generate the bore profile.
 - `rotation` — Rotation of the precision bore profile, in degrees.
 - `margins` — Clearance margins; `margins[1]` controls the precision bore tolerance.
-
-<p align="center">
-<img src="pics/module_shaftsetscrew.png" alt="Example 3d View of shaftsetscrew Module" width="280">
-</p>
 
 **`neg_shaftsetscrew(base_OD, T, dia, tol, flange, screwsize, nuttype, ss_offset, ss_position, margins=def_margins)`**
 
@@ -738,11 +741,13 @@ Generates a shaft or mirror bore with setscrew retention and an opposing relief.
 - `ss_position` — Setscrew rotation about Z, in degrees.
 - `margins` — Hardware clearance margins.
 
-### Cage systems
+**Example**
 
-<p align="center">
-<img src="pics/module_cage1.png" alt="Example 3d View of neg_cage1 Module" width="280">
-</p>
+```#neg_shaftsetscrew(30, 8, 12, .5, [11,2], "M4", 2, 2, 0);```
+
+![Example 3d view of neg_shaftsetscrew module](pics/module_shaftsetscrew.png "neg_shaftsetscrew")
+
+### Cage systems
 
 **`neg_cage1(rod, oncenter, depth, setscrew, rad_setscrew, overhead=0, overbore=2, ss_angle=0, ss_nut_type=2, N=4, AOI=0, topaccess=false, fast=false, margins=def_margins)`**
 
@@ -763,15 +768,20 @@ Generates pockets for cage rods entering a mounting plate and retained by setscr
 - `fast` — Enables the faster, unclipped bore construction.
 - `margins` — Rod and hardware clearance margins.
 
+**Example**
+
+```#neg_cage1(6, 30, 10, "M3", 10, ss_angle=-1);```
+
+![Example 3d view of neg_cage1 module](pics/module_cage1.png "neg_cage1")
+
 ### Other Misc
 
-**`fastener_array(even, pitch, sizespec, N, L, W)`**
+**`fastener_array(even, pitch, N, L, W)`**
 
 Copies child geometry in a rectangular array.
 
 - `even` — Controls the half-pitch offset used when calculating the array dimensions automatically.
 - `pitch` — Center-to-center spacing between array positions.
-- `sizespec` — Reserved argument; currently unused.
 - `N` — Array dimensions `[Nx, Ny]`. A value below one for either dimension calculates the count from the available space.
 - `L` — Available length along Y, used when calculating the array count.
 - `W` — Available width along X, used when calculating the array count.

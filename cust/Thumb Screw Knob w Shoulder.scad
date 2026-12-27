@@ -5,9 +5,9 @@
  * but this one also has a scalable shoulder feature.
  */
 
-use <../hw_pockets.scad>
-use <../hw_features.scad>
-use <../hwlookup.scad>
+include <../hw_pockets.scad>
+include <../hw_features.scad>
+include <../hwlookup.scad>
 
 // [snug, close, loose, gap]
 margins = [.08, .2, .26, .5];

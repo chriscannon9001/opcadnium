@@ -34,8 +34,3 @@ module logo_small(xyscale=12, h=0.4,
         text("Op", size=0.38*xyscale, halign="center", valign="center", font=font);
     }
 }
-
-logo(xyscale=14, h=.4);
-
-translate([0, 0, 10])
-logo_small(xyscale=8);

@@ -7,8 +7,8 @@
  * Chris Cannon
  */
 
-use <../hw_features.scad>
-use <../logo.scad>
+include <../hw_features.scad>
+include <../logo.scad>
 
 with_logo = true;
 
