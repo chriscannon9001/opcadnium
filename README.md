@@ -64,7 +64,7 @@ This project is about opto-mech as fast, cheap, and customizable as it can reaso
 
 ## Installation
 
-Install OpenSCAD 2021, find your libraries folder.
+Install OpenSCAD, find your libraries folder.
 
 Clone opcadnium from git into OpenSCAD's libraries folder. Same goes for dependencies:
 
@@ -74,7 +74,7 @@ Clone opcadnium from git into OpenSCAD's libraries folder. Same goes for depende
 
 **Compatibility note**
 
-Since opcadnium depends on BOSL2, currently opcadnium also needs to favor ```include <...>``` over ```use <...>``` (anything inheriting from opcadnium/hw.scad). Refer to [BOSL2 Issue 1203](https://github.com/BelfrySCAD/BOSL2/issues/1203). I find the underlying issues not so clearly documented so I won't try to paraphrase here... but I hope someday to find a better resolution.
+Since opcadnium depends on BOSL2, currently opcadnium also needs to favor ```include <...>``` over ```use <...>``` (and anything inheriting from opcadnium/hw.scad). Refer to [BOSL2 Issue 1203](https://github.com/BelfrySCAD/BOSL2/issues/1203). I find the underlying issues not so clearly documented so I won't try to paraphrase here... but I hope someday to find a better resolution.
 
 ## Shop Requirements
 
