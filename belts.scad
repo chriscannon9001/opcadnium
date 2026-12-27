@@ -81,8 +81,3 @@ module belt_2d(beltspec, thick) {
     y2 = (r1+thick)*sin(a12);
     translate([x2, y2, 0]) rotate([0, 0, alpha]) square([d, thick]);
 }
-
-// a little demo
-spec = beltspec_nearest(50, 20, 35, 2, nearest=2);
-echo(spec);
-linear_extrude(6) belt_2d(spec, 2);

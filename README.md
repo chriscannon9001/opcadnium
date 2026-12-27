@@ -56,6 +56,10 @@ This project is about opto-mech as fast, cheap, and customizable as it can reaso
     - [Precision bores and optical mounts](#precision-bores-and-optical-mounts)
     - [Cage systems](#cage-systems)
     - [Other Misc](#other-misc)
+- [Flexure Module Reference](#flexure-module-reference)
+  - [Rotation flexures](#rotation-flexures)
+  - [Translation flexures](#translation-flexures)
+  - [Integrated spring adjusters](#integrated-spring-adjusters)
   - [Notes on clearances](#notes-on-clearances)
 
 <!--TOC-->
@@ -826,6 +830,136 @@ Generates a drop-in cage accessory with hooks and internal setscrew pockets.
 - `margins` — Rod and hardware clearance margins.
 
 The hook geometry is generated from `sketch_dropin_arm()`, and the cage rod clearances are generated using `neg_cage1()`.
+
+---
+
+# Flexure Module Reference
+
+The flexure library provides parametric compliant mechanisms intended for 3D printing. It includes rotation and translation flexures.
+
+Load the library using:
+
+```openscad
+include <opcadnium/flexure.scad>
+```
+
+## Rotation flexures
+
+**`flexure_rotation1(length, width, height, n_spans, uncut_length=2, thick=0.8, vgap=0.2, fillet=0.4)`**
+
+Generates a rotation flexure consisting of two crossed webs connecting front and rear mounting plates. Viewed from above, the webs form an X, but their individual spans do not intersect.
+
+This is a classic rotation flexure, designed to permit rotation while maintaining high stiffness along the other five axes.
+
+- `length` — Gap in Y between the front and rear mounting plates.
+- `width` — Width in X of the mounting plates.
+- `height` — Overall height of the flexure along Z.
+- `n_spans` — Number of spans per web between the mounting plates. Increasing this value increases the number of compliant sections.
+- `uncut_length` — Length of each diagonal web left uncut at either end. Prevents the slots from extending into the mounting plates.
+- `thick` — Web thickness. Default is 0.8 mm, typically approximately twice the nozzle diameter.
+- `vgap` — Additional vertical clearance between adjacent spans, preventing them from fusing during printing.
+- `fillet` — Radius of the fillets at the inside corners of the spans.
+
+Coordinates are referenced to the center of the bottom face.
+
+**Example**
+
+```flexure_rotation1(10, 16, 20, 4, uncut_length=3, fillet=0.6);```
+
+![Example 3d view of flexure_rotation1](pics/module_flexrotation1.png "flexure_rotation1")
+
+## Translation flexures
+
+**`flexure_translation1(length, width, height, thick1=0.8, thick2=2, thick3=5, bias=0)`**
+
+Generates a two-leaf translation flexure. The compliant leaves connect two rigid mounting bases and permit translation along Y while maintaining high stiffness along the other five axes. Unlike flexure_translation2, this flexure actually traces an arc rather than a pure translation.
+
+The leaves have a variable cross-section, with rounded reliefs defining their thinnest sections.
+
+- `length` — Gap in Y between the front and rear mounting bases.
+- `width` — Width in X of the mounting bases.
+- `height` — Overall height along Z.
+- `thick1` — Minimum leaf thickness. Default is 0.8 mm, typically approximately twice the nozzle diameter.
+- `thick2` — Maximum leaf thickness, defining the thicker portions of the flexure.
+- `thick3` — Thickness of the rigid mounting bases.
+- `bias` — Lateral offset between the top and bottom bases. Produces a slanted flexure arrangement; zero produces a symmetric arrangement.
+
+Coordinates are referenced to the center of the bottom face.
+
+**Example**
+
+```flexure_translation1(10, 20, 10, bias=1);```
+
+![Example 3d view of flexure_translation1](pics/module_flextranslation1.png "flexure_translation1")
+
+**`flexure_translation2(length, width, height, gap1=2, gap2=1, thick1=0.8, thick2=2., thick3=5)`**
+
+Generates a four-leaf translation flexure. Four compliant leaves connect a central floating platform to the surrounding structure, providing translation while maintaining high stiffness along the other five axes.
+
+- `length` — Overall length of the flexure along Y.
+- `width` — Overall width of the flexure along X.
+- `height` — Overall height along Z.
+- `gap1` — Clearance gap controlling the spacing between the leaves and adjacent structures.
+- `gap2` — Air gap between the floating and ground platforms.
+- `thick1` — Minimum leaf thickness. Default is 0.8 mm.
+- `thick2` — Maximum leaf thickness, defining the thicker portions of the flexure.
+- `thick3` — Thickness of the ground and floating platforms.
+
+Coordinates are referenced to the floating platform.
+
+**Example**
+
+```flexure_translation2(16, 24, 10, thick1=0.4);```
+
+![Example 3d view of flexure_translation2](pics/module_flextranslation2.png "flexure_translation2")
+
+## Integrated spring adjusters
+
+These modules integrate the screw-and-spring adjuster hardware from `hw_features.scad` into a supporting structure. The adjuster is oriented horizontally, alongside the flexure.
+
+The `springspec` argument uses the spring specification format expected by `neg_adjuster_screwnutspring()` and `vit_adjuster_screwnutspring()`.
+
+**`adjuster_alongside_neg(screwsize, springspec, H, W, l_compressed, support_thick=2, decenter=0)`**
+
+Generates negative geometry for a spring adjuster positioned alongside a flexure or other supporting structure.
+
+- `screwsize` — Hardware size string for the adjuster screw.
+- `springspec` — Spring specification array.
+- `H` — Overall height of the supporting structure.
+- `W` — Width of the supporting structure.
+- `l_compressed` — Compressed spring length.
+- `support_thick` — Supporting material thickness beneath the screw head.
+- `decenter` — Offset of the adjuster from the nominal centerline.
+
+The module positions and rotates `neg_adjuster_screwnutspring()` to orient the adjuster alongside the supporting structure.
+
+**`adjuster_alongside(screwsize, springspec, H, W, l_compressed, support_thick=2, decenter=0)`**
+
+Generates a supporting body with an integrated spring adjuster pocket. The body tapers around the adjuster to connect the two mounting regions.
+
+- `screwsize` — Hardware size string for the adjuster screw.
+- `springspec` — Spring specification array.
+- `H` — Overall height of the supporting structure.
+- `W` — Width of the supporting structure.
+- `l_compressed` — Compressed spring length.
+- `support_thick` — Supporting material thickness beneath the screw head.
+- `decenter` — Offset of the adjuster from the nominal centerline.
+
+The supporting body is generated as a union of two extruded profiles, with the adjuster pocket subtracted.
+
+**`adjuster_alongside_vit(screwsize, springspec, H, W, l_compressed, support_thick=2, decenter=0)`**
+
+Generates positive geometry representing the screw, spring, and nut assembly positioned alongside a supporting structure.
+
+- `screwsize` — Hardware size string for the adjuster screw.
+- `springspec` — Spring specification array.
+- `H` — Overall height of the supporting structure.
+- `W` — Width of the supporting structure.
+- `l_compressed` — Compressed spring length.
+- `support_thick` — Supporting material thickness beneath the screw head.
+- `decenter` — Offset of the adjuster from the nominal centerline.
+
+Use this module together with `adjuster_alongside()` to preview the completed assembly.
 
 ---
 
