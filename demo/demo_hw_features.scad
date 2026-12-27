@@ -3,7 +3,7 @@
  * of hw_features.
  */
 
-use <../hw_features.scad>
+include <../hw_features.scad>
 
 /* [neg_collar_screwnut] */
 OD = 50;
